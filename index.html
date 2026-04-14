@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Potluckio! — Organize Your Next Feast</title>
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍲</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/home.css">
+</head>
+
+<body>
+
+  <!-- Skip to main content (keyboard navigation) -->
+  <a href="#main-content" class="skip-link sr-only">Skip to main content</a>
+
+  <!-- ── Navigation ────────────────────────────────────────── -->
+  <nav class="nav">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo">
+        <div class="nav__logo-icon"><i class="fa-solid fa-utensils"></i></div>
+        Potluckio!
+      </a>
+
+      <div class="nav__links">
+        <a href="index.html" class="nav__link nav__link--active">Home</a>
+        <a href="pages/my-events.html" class="nav__link">My Events</a>
+        <a href="pages/about.html" class="nav__link">About</a>
+      </div>
+
+      <div class="nav__auth">
+        <!-- Auth state rendered by JS -->
+        <a href="pages/login.html" class="btn btn--outline btn--sm">Log in</a>
+        <a href="pages/signup.html" class="btn btn--primary btn--sm">Sign up</a>
+      </div>
+
+      <button class="nav__mobile-toggle" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ── Main Content ──────────────────────────────────────── -->
+  <main id="main-content">
+
+    <!-- ── Hero ──────────────────────────────────────────────── -->
+    <section class="hero">
+      <span class="hero__decor">🍕</span>
+      <span class="hero__decor">🥗</span>
+      <span class="hero__decor">🧁</span>
+      <span class="hero__decor">🍲</span>
+
+
+      <h1 class="hero__title page-enter">
+        Organize your next<br><span>group feast</span> effortlessly
+      </h1>
+
+      <p class="hero__subtitle page-enter" style="animation-delay: 0.1s">
+        Create a potluck, share the link, and let everyone claim what they'll bring. No duplicates, no drama — just
+        great
+        food.
+      </p>
+
+      <div class="hero__actions page-enter" style="animation-delay: 0.2s">
+        <a href="pages/create-event.html" class="btn btn--primary btn--lg">
+          <i class="fa-solid fa-plus"></i> Host a Potluck
+        </a>
+        <a href="#join" class="btn btn--outline btn--lg">
+          <i class="fa-solid fa-users"></i> Join Event
+        </a>
+      </div>
+    </section>
+
+    <!-- ── Action Cards ──────────────────────────────────────── -->
+    <section class="actions" id="join">
+      <div class="actions__grid stagger-children">
+        <!-- Host Card -->
+        <div class="action-card action-card--host">
+          <div class="action-card__icon">
+            <i class="fa-solid fa-clipboard-list"></i>
+          </div>
+          <h2 class="action-card__title">Host a Potluck</h2>
+          <p class="action-card__desc">Set up your event, choose what you need, and share a link with your guests.</p>
+          <a href="pages/create-event.html" class="btn btn--lg">
+            <i class="fa-solid fa-plus"></i> Create Event
+          </a>
+        </div>
+
+        <!-- Join Card -->
+        <div class="action-card action-card--join">
+          <div class="action-card__icon">
+            <i class="fa-solid fa-users"></i>
+          </div>
+          <h2 class="action-card__title">Join a Potluck</h2>
+          <p class="action-card__desc">Got an Event ID from a friend? Enter it below to see what's needed.</p>
+          <div class="join-group">
+            <label for="joinInput" class="sr-only">Event ID</label>
+            <input type="text" id="joinInput" class="form-input" placeholder="Paste Event ID...">
+            <button class="btn btn--lg" id="joinBtn">Join <i class="fa-solid fa-arrow-right"></i></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── How It Works ──────────────────────────────────────── -->
+    <section class="how-it-works reveal">
+      <h2 class="how-it-works__title">How It Works</h2>
+      <p class="how-it-works__subtitle">Three simple steps to a perfectly balanced feast</p>
+
+      <div class="steps stagger-children">
+        <div class="step">
+          <div class="step__number"><i class="fa-solid fa-list-check"></i></div>
+          <h3 class="step__title">1. Plan</h3>
+          <p class="step__desc">Host creates an event and picks categories — from mains to utensils to custom items.</p>
+        </div>
+        <div class="step">
+          <div class="step__number"><i class="fa-solid fa-hand-pointer"></i></div>
+          <h3 class="step__title">2. Claim</h3>
+          <p class="step__desc">Share the link. Guests pick what they'll bring — slots update in real time.</p>
+        </div>
+        <div class="step">
+          <div class="step__number"><i class="fa-solid fa-bowl-food"></i></div>
+          <h3 class="step__title">3. Feast</h3>
+          <p class="step__desc">Show up to a perfectly balanced meal. No five bags of chips, ever again.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Footer ────────────────────────────────────────────── -->
+  </main>
+  <footer class="footer">
+    <p>Built with <i class="fa-solid fa-heart" style="color:var(--color-primary)"></i> by the Potluckio! team &mdash; <a
+        href="pages/about.html">About Us</a></p>
+  </footer>
+
+  <!-- ── Scripts ───────────────────────────────────────────── -->
+  <script type="module">
+    import { initUI } from './js/ui.js';
+    import './js/auth.js';
+
+    initUI();
+
+    // Join event handler
+    const joinInput = document.getElementById('joinInput');
+    const joinBtn = document.getElementById('joinBtn');
+
+    function joinEvent() {
+      const id = joinInput.value.trim();
+      if (id) {
+        window.location.href = `pages/event.html?id=${id}`;
+      } else {
+        import('./js/ui.js').then(({ showToast }) => {
+          showToast('Please enter a valid Event ID', 'warning');
+        });
+      }
+    }
+
+    joinBtn.addEventListener('click', joinEvent);
+    joinInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') joinEvent();
+    });
+  </script>
+</body>
+
+</html>

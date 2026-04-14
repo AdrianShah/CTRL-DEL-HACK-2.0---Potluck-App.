@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About — Potluckio!</title>
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍲</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/about.css">
+</head>
+
+<body>
+
+  <!-- Skip to main content -->
+  <a href="#main-content" class="skip-link sr-only">Skip to main content</a>
+
+  <nav class="nav">
+    <div class="nav__inner">
+      <a href="../index.html" class="nav__logo">
+        <div class="nav__logo-icon"><i class="fa-solid fa-utensils"></i></div>
+        Potluckio!
+      </a>
+      <div class="nav__links">
+        <a href="../index.html" class="nav__link">Home</a>
+        <a href="my-events.html" class="nav__link">My Events</a>
+        <a href="about.html" class="nav__link nav__link--active">About</a>
+      </div>
+      <div class="nav__auth"></div>
+      <button class="nav__mobile-toggle" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <main class="about-page" id="main-content">
+
+    <!-- Hero -->
+    <section class="about-hero page-enter">
+      <div class="about-hero__badge animate-fade-in">
+        <i class="fa-solid fa-heart"></i> Made with love for food lovers
+      </div>
+      <h1 class="about-hero__title">The story behind <span>Potluckio!</span></h1>
+      <p class="about-hero__subtitle">
+        Because "just bring whatever" always ends in seven bags of chips.
+      </p>
+    </section>
+
+    <!-- Origin Story -->
+    <section class="about-section reveal">
+      <div class="about-section__inner">
+        <div class="about-section__icon">🍕</div>
+        <div class="about-section__content">
+          <h2>Why we built this</h2>
+          <p>
+            It started at a birthday potluck where three people showed up with the exact same pasta salad and nobody
+            brought drinks. Classic.
+          </p>
+          <p>
+            Potluckio! was born out of a simple frustration: coordinating who brings what to a shared meal shouldn't
+            require a spreadsheet, a group chat, or a miracle. We wanted something dead-simple — create an event, share
+            a link, let people claim what they're bringing. Done.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="about-features reveal">
+      <h2 class="about-features__title">Everything you need, nothing you don't</h2>
+      <div class="about-features__grid stagger-children">
+
+        <div class="about-feature-card">
+          <div class="about-feature-card__icon icon-bg--primary">
+            <i class="fa-solid fa-bolt icon--primary"></i>
+          </div>
+          <h3>Instant Setup</h3>
+          <p>Create an event in under a minute. Name it, set a date, pick categories, done.</p>
+        </div>
+
+        <div class="about-feature-card">
+          <div class="about-feature-card__icon icon-bg--secondary">
+            <i class="fa-solid fa-link icon--secondary"></i>
+          </div>
+          <h3>Just Share a Link</h3>
+          <p>Guests join with a single event ID — no account required to claim a slot.</p>
+        </div>
+
+        <div class="about-feature-card">
+          <div class="about-feature-card__icon icon-bg--accent">
+            <i class="fa-solid fa-arrows-rotate icon--accent"></i>
+          </div>
+          <h3>Real-Time Updates</h3>
+          <p>Slots update live. Everyone sees what's claimed the moment it happens.</p>
+        </div>
+
+        <div class="about-feature-card">
+          <div class="about-feature-card__icon icon-bg--purple">
+            <i class="fa-solid fa-layer-group" style="color:#8B5CF6"></i>
+          </div>
+          <h3>20+ Categories</h3>
+          <p>From mains to condiments to "someone please bring ice" — we've got it covered.</p>
+        </div>
+
+        <div class="about-feature-card">
+          <div class="about-feature-card__icon icon-bg--success">
+            <i class="fa-solid fa-lightbulb icon--success"></i>
+          </div>
+          <h3>Feast Ideas Chat</h3>
+          <p>Built-in suggestion board so guests can coordinate and get inspired together.</p>
+        </div>
+
+        <div class="about-feature-card">
+          <div class="about-feature-card__icon icon-bg--error">
+            <i class="fa-solid fa-shield-halved icon--error"></i>
+          </div>
+          <h3>Free Forever</h3>
+          <p>No paywalls, no ads, no upsells. Potluckio! is free to use for everyone.</p>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- CTA -->
+    <section class="about-cta reveal">
+      <div class="about-cta__card">
+        <div class="about-cta__emoji">🍲</div>
+        <h2>Ready to host your feast?</h2>
+        <p>It takes less than a minute. No credit card, no fuss.</p>
+        <div class="about-cta__actions">
+          <a href="create-event.html" class="btn btn--primary btn--lg">
+            <i class="fa-solid fa-plus"></i> Host a Potluck
+          </a>
+          <a href="../index.html" class="btn btn--outline btn--lg">
+            <i class="fa-solid fa-house"></i> Go Home
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>Built with <i class="fa-solid fa-heart" style="color:var(--color-primary)"></i> by the Potluckio! team</p>
+  </footer>
+
+  <script type="module">
+    import { initUI } from '../js/ui.js';
+    import '../js/auth.js';
+    initUI();
+  </script>
+</body>
+
+</html>

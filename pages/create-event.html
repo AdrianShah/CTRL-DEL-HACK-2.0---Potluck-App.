@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Event — Potluckio!</title>
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍲</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/create.css">
+</head>
+
+<body>
+
+  <!-- Skip to main content -->
+  <a href="#main-content" class="skip-link sr-only">Skip to main content</a>
+
+  <!-- Nav -->
+  <nav class="nav">
+    <div class="nav__inner">
+      <a href="../index.html" class="nav__logo">
+        <div class="nav__logo-icon"><i class="fa-solid fa-utensils"></i></div>
+        Potluckio!
+      </a>
+      <div class="nav__links">
+        <a href="../index.html" class="nav__link">Home</a>
+        <a href="my-events.html" class="nav__link">My Events</a>
+        <a href="about.html" class="nav__link">About</a>
+      </div>
+      <div class="nav__auth"></div>
+      <button class="nav__mobile-toggle" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Create Event -->
+  <main class="create-page page-enter" id="main-content">
+    <div class="create-page__header">
+      <h1 class="create-page__title">Host a New Potluck</h1>
+      <p class="create-page__subtitle">Set up your event and pick what your guests should bring.</p>
+    </div>
+
+    <form id="createEventForm">
+      <!-- Event Details Section -->
+      <div class="create-section">
+        <div class="create-section__label">
+          <i class="fa-solid fa-pen icon--orange"></i>
+          Event Details
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="eventName">Event Name</label>
+          <input type="text" id="eventName" class="form-input" placeholder="e.g. Summer BBQ Bash" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="eventDate">Date</label>
+          <input type="date" id="eventDate" class="form-input" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="eventDescription">Description <span
+              class="text-muted text-xs">(optional)</span></label>
+          <textarea id="eventDescription" class="form-input" placeholder="What's the occasion? Any dietary notes?"
+            rows="3" style="min-height:80px;resize:vertical"></textarea>
+        </div>
+      </div>
+
+      <!-- Categories Section -->
+      <div class="create-section">
+        <div class="create-section__label">
+          <i class="fa-solid fa-layer-group icon--teal"></i>
+          What Do You Need?
+        </div>
+
+        <!-- Add Category Button + Dropdown -->
+        <div class="dropdown-wrapper">
+          <button type="button" class="btn btn--outline btn--lg w-full" id="addCategoryBtn">
+            <i class="fa-solid fa-plus"></i> Add Item Category
+          </button>
+
+          <div class="dropdown" id="categoryDropdown">
+            <div class="dropdown__search">
+              <input type="text" id="dropdownSearch" placeholder="Search categories...">
+            </div>
+            <div class="dropdown__list" id="dropdownList">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Empty State -->
+        <div class="empty-state" id="emptyState">
+          <div class="empty-state__icon"><i class="fa-solid fa-bowl-food"></i></div>
+          <p class="empty-state__text">No categories added yet</p>
+          <p class="empty-state__hint">Click "Add Item Category" to get started</p>
+        </div>
+
+        <!-- Category Cards Grid -->
+        <div class="categories-grid" id="categoriesContainer">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Submit -->
+      <button type="submit" class="btn btn--primary btn--lg w-full">
+        <i class="fa-solid fa-rocket"></i> Create Potluck Event
+      </button>
+    </form>
+  </main>
+
+  <footer class="footer">
+    <p>Built with <i class="fa-solid fa-heart" style="color:var(--color-primary)"></i> by the Potluckio! team</p>
+  </footer>
+
+  <script type="module" src="../js/create-event.js"></script>
+  <script type="module" src="../js/auth.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,11 @@
+# Local environment files
+.env.local
+.env.*.local
+
+# Local Firebase config override (do not commit secrets)
+js/firebase-config.local.js
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.vscode/

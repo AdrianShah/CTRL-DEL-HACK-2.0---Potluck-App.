@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings — Potluckio!</title>
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍲</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/settings.css">
+</head>
+
+<body>
+
+    <!-- Skip to main content -->
+    <a href="#main-content" class="skip-link sr-only">Skip to main content</a>
+
+    <!-- Nav -->
+    <nav class="nav">
+        <div class="nav__inner">
+            <a href="../index.html" class="nav__logo">
+                <div class="nav__logo-icon"><i class="fa-solid fa-utensils"></i></div>
+                Potluckio!
+            </a>
+            <div class="nav__links">
+                <a href="../index.html" class="nav__link">Home</a>
+                <a href="my-events.html" class="nav__link">My Events</a>
+                <a href="about.html" class="nav__link">About</a>
+            </div>
+            <div class="nav__auth"></div>
+            <button class="nav__mobile-toggle" aria-label="Menu" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Settings Page -->
+    <main class="settings-page page-enter" id="main-content">
+
+        <!-- Not logged in guard (hidden via class, not display:none, to avoid CLS) -->
+        <div class="settings-guard settings-guard--hidden" id="settingsGuard">
+            <div class="settings-guard__icon"><i class="fa-solid fa-lock"></i></div>
+            <h2>Sign in required</h2>
+            <p>You need to be logged in to view your settings.</p>
+            <a href="login.html" class="btn btn--primary btn--lg">
+                <i class="fa-solid fa-right-to-bracket"></i> Log In
+            </a>
+        </div>
+
+        <!-- Main content (hidden via class until auth confirmed) -->
+        <div id="settingsContent" class="settings-content--hidden">
+
+            <div class="settings-header">
+                <div class="settings-avatar" id="settingsAvatar"></div>
+                <div>
+                    <h1 class="settings-header__title" id="settingsDisplayName">Your Account</h1>
+                    <p class="settings-header__email" id="settingsEmail"></p>
+                </div>
+            </div>
+
+            <!-- Profile Section -->
+            <section class="settings-section">
+                <div class="settings-section__label">
+                    <i class="fa-solid fa-user icon--orange"></i> Profile
+                </div>
+
+                <!-- Display Name -->
+                <div class="settings-field">
+                    <div class="settings-field__info">
+                        <label class="settings-field__label" for="nameInput">Display Name</label>
+                        <p class="settings-field__hint">This is shown to other guests on your events.</p>
+                    </div>
+                    <div class="settings-field__control">
+                        <div class="settings-inline" id="nameDisplay">
+                            <span class="settings-field__value" id="nameValue">—</span>
+                            <button class="btn btn--outline btn--sm" id="editNameBtn">
+                                <i class="fa-solid fa-pen"></i> Edit
+                            </button>
+                        </div>
+                        <div class="settings-inline" id="nameEdit" style="display:none">
+                            <input type="text" id="nameInput" class="form-input" placeholder="Your display name">
+                            <button class="btn btn--primary btn--sm" id="saveNameBtn">Save</button>
+                            <button class="btn btn--ghost btn--sm" id="cancelNameBtn">Cancel</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Email -->
+                <div class="settings-field">
+                    <div class="settings-field__info">
+                        <label class="settings-field__label">Email Address</label>
+                        <p class="settings-field__hint">Your account email — used to log in.</p>
+                    </div>
+                    <div class="settings-field__control">
+                        <div class="settings-inline">
+                            <span class="settings-field__value" id="emailValue">—</span>
+                            <span class="badge badge--secondary"><i class="fa-solid fa-shield-halved"></i>
+                                Verified</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Security Section -->
+            <section class="settings-section">
+                <div class="settings-section__label">
+                    <i class="fa-solid fa-lock icon--teal"></i> Security
+                </div>
+
+                <!-- Change Password -->
+                <div class="settings-field settings-field--stacked">
+                    <div class="settings-field__info">
+                        <label class="settings-field__label">Password</label>
+                        <p class="settings-field__hint">For security, you'll need to enter your current password before
+                            setting a new one.</p>
+                    </div>
+                    <div class="settings-field__control">
+                        <button class="btn btn--outline btn--sm" id="togglePasswordFormBtn">
+                            <i class="fa-solid fa-key"></i> Change Password
+                        </button>
+                        <form id="passwordForm" class="password-change-form" style="display:none" novalidate>
+                            <div class="form-group">
+                                <label class="form-label" for="currentPassword">Current Password</label>
+                                <div class="password-group">
+                                    <input type="password" id="currentPassword" class="form-input"
+                                        placeholder="Enter current password" autocomplete="current-password">
+                                    <button type="button" class="password-toggle" data-target="currentPassword"
+                                        aria-label="Toggle">
+                                        <i class="fa-solid fa-eye"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="newPassword">New Password</label>
+                                <div class="password-group">
+                                    <input type="password" id="newPassword" class="form-input"
+                                        placeholder="At least 6 characters" autocomplete="new-password">
+                                    <button type="button" class="password-toggle" data-target="newPassword"
+                                        aria-label="Toggle">
+                                        <i class="fa-solid fa-eye"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="confirmPassword">Confirm New Password</label>
+                                <div class="password-group">
+                                    <input type="password" id="confirmPassword" class="form-input"
+                                        placeholder="Repeat new password" autocomplete="new-password">
+                                    <button type="button" class="password-toggle" data-target="confirmPassword"
+                                        aria-label="Toggle">
+                                        <i class="fa-solid fa-eye"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="password-form-actions">
+                                <button type="submit" class="btn btn--primary btn--sm" id="savePasswordBtn">
+                                    <i class="fa-solid fa-lock"></i> Update Password
+                                </button>
+                                <button type="button" class="btn btn--ghost btn--sm"
+                                    id="cancelPasswordBtn">Cancel</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Danger Zone -->
+            <section class="settings-section settings-section--danger">
+                <div class="settings-section__label">
+                    <i class="fa-solid fa-triangle-exclamation" style="color:var(--color-error)"></i> Account
+                </div>
+                <div class="settings-field">
+                    <div class="settings-field__info">
+                        <label class="settings-field__label">Sign Out</label>
+                        <p class="settings-field__hint">Sign out of your account on this device.</p>
+                    </div>
+                    <div class="settings-field__control">
+                        <button class="btn btn--danger btn--sm" id="logoutFromSettingsBtn">
+                            <i class="fa-solid fa-arrow-right-from-bracket"></i> Log Out
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+        </div><!-- end #settingsContent -->
+    </main>
+
+    <footer class="footer">
+        <p>Built with <i class="fa-solid fa-heart" style="color:var(--color-primary)"></i> by the Potluckio! team</p>
+    </footer>
+
+    <script type="module" src="../js/settings.js"></script>
+    <script type="module" src="../js/auth.js"></script>
+</body>
+
+</html>

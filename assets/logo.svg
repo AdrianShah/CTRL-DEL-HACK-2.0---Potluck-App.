@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 80" fill="none">
+  <defs>
+    <linearGradient id="potGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#FF6B35"/>
+      <stop offset="100%" style="stop-color:#F7931E"/>
+    </linearGradient>
+    <linearGradient id="lidGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#0D9488"/>
+      <stop offset="100%" style="stop-color:#14B8A6"/>
+    </linearGradient>
+    <linearGradient id="steamGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" style="stop-color:#FF6B35;stop-opacity:0.6"/>
+      <stop offset="100%" style="stop-color:#FF6B35;stop-opacity:0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Pot body -->
+  <rect x="12" y="42" width="48" height="28" rx="8" fill="url(#potGrad)"/>
+  <!-- Pot rim -->
+  <rect x="8" y="38" width="56" height="8" rx="4" fill="url(#lidGrad)"/>
+  <!-- Pot handles -->
+  <rect x="2" y="50" width="10" height="6" rx="3" fill="#0D9488" opacity="0.8"/>
+  <rect x="60" y="50" width="10" height="6" rx="3" fill="#0D9488" opacity="0.8"/>
+
+  <!-- Steam lines with animation -->
+  <g>
+    <path d="M24 36 Q26 28 24 20" stroke="url(#steamGrad)" stroke-width="2.5" stroke-linecap="round" fill="none">
+      <animate attributeName="d" values="M24 36 Q26 28 24 20;M24 36 Q22 28 24 18;M24 36 Q26 28 24 20" dur="2s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.7;0.3;0.7" dur="2s" repeatCount="indefinite"/>
+    </path>
+    <path d="M36 36 Q34 26 36 16" stroke="url(#steamGrad)" stroke-width="2.5" stroke-linecap="round" fill="none">
+      <animate attributeName="d" values="M36 36 Q34 26 36 16;M36 36 Q38 26 36 14;M36 36 Q34 26 36 16" dur="2.4s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.5;0.8;0.5" dur="2.4s" repeatCount="indefinite"/>
+    </path>
+    <path d="M48 36 Q46 30 48 22" stroke="url(#steamGrad)" stroke-width="2.5" stroke-linecap="round" fill="none">
+      <animate attributeName="d" values="M48 36 Q46 30 48 22;M48 36 Q50 30 48 20;M48 36 Q46 30 48 22" dur="1.8s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.6;0.4;0.6" dur="1.8s" repeatCount="indefinite"/>
+    </path>
+  </g>
+
+  <!-- Heart shape on pot -->
+  <path d="M32 52 C32 50 29 48 29 50.5 C29 52.5 32 55 32 55 C32 55 35 52.5 35 50.5 C35 48 32 50 32 52Z" fill="white" opacity="0.5"/>
+
+  <!-- Text: Potluckio! -->
+  <text x="80" y="42" font-family="'Inter', 'Poppins', sans-serif" font-size="28" font-weight="800" fill="#1E293B" letter-spacing="-0.5">
+    Potluck<tspan fill="url(#potGrad)">io</tspan><tspan fill="#FF6B35" font-size="30">!</tspan>
+  </text>
+  <text x="80" y="60" font-family="'Inter', sans-serif" font-size="11" font-weight="500" fill="#94A3B8" letter-spacing="3">
+    SHARE THE FEAST
+  </text>
+</svg>

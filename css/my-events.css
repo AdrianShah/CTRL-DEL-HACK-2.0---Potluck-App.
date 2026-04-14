@@ -1,0 +1,259 @@
+/* ============================================================
+   MY EVENTS PAGE
+   ============================================================ */
+
+.my-events-page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: var(--space-3xl) var(--space-xl);
+  min-height: calc(100vh - 72px);
+}
+
+/* ── Header ───────────────────────────────────────────────── */
+.my-events-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-lg);
+  margin-bottom: var(--space-3xl);
+  flex-wrap: wrap;
+}
+
+.my-events-header__title {
+  font-size: var(--font-size-3xl);
+  font-weight: 800;
+  margin-bottom: var(--space-xs);
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.my-events-header__subtitle {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-base);
+}
+
+/* ── Loading skeletons ────────────────────────────────────── */
+.my-events-loading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.my-events-loading .skeleton--card {
+  height: 140px;
+  border-radius: var(--radius-xl);
+}
+
+/* ── Empty State ──────────────────────────────────────────── */
+.my-events-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: var(--space-4xl) var(--space-xl);
+  background: var(--color-bg-alt);
+  border-radius: var(--radius-xl);
+  border: 2px dashed var(--color-border);
+  gap: var(--space-md);
+}
+
+.my-events-empty__icon {
+  font-size: 64px;
+  line-height: 1;
+  margin-bottom: var(--space-sm);
+  filter: grayscale(0.3);
+}
+
+.my-events-empty__title {
+  font-size: var(--font-size-2xl);
+  font-weight: 700;
+}
+
+.my-events-empty__text {
+  color: var(--color-text-secondary);
+  max-width: 340px;
+}
+
+/* ── Events Grid ──────────────────────────────────────────── */
+.events-grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+/* ── Event Card ───────────────────────────────────────────── */
+.event-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  transition: all var(--transition-base);
+  display: flex;
+  flex-direction: column;
+}
+
+.event-card:hover {
+  border-color: var(--color-border-strong);
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-2px);
+}
+
+.event-card__body {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-xl) var(--space-xl) var(--space-md);
+  gap: var(--space-lg);
+  cursor: pointer;
+  text-decoration: none;
+  color: inherit;
+  transition: background var(--transition-fast);
+}
+
+.event-card__body:hover {
+  background: var(--color-surface-hover);
+}
+
+.event-card__info {
+  flex: 1;
+  min-width: 0;
+}
+
+.event-card__title {
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+  margin-bottom: var(--space-xs);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.event-card__date {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.event-card__date i {
+  color: var(--color-primary);
+}
+
+/* Progress ring */
+.event-card__progress {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
+  flex-shrink: 0;
+}
+
+.progress-ring {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: conic-gradient(
+    var(--color-success) 0% var(--progress, 0%),
+    var(--color-border) var(--progress, 0%) 100%
+  );
+  box-shadow: inset 0 0 0 6px var(--color-surface);
+}
+
+.progress-ring::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border-radius: 50%;
+  background: var(--color-surface);
+}
+
+.progress-ring__value {
+  position: relative;
+  z-index: 1;
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.event-card__slots {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+  font-weight: 500;
+}
+
+/* Card action bar */
+.event-card__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-lg) var(--space-md);
+  border-top: 1px solid var(--color-border);
+  background: var(--color-bg-alt);
+}
+
+/* Status badge on card */
+.event-card__status {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  padding: 2px var(--space-sm);
+  border-radius: var(--radius-full);
+  margin-left: auto;
+}
+
+.event-card__status--upcoming {
+  background: rgba(59,130,246,0.1);
+  color: var(--color-info);
+}
+
+.event-card__status--past {
+  background: rgba(100,116,139,0.1);
+  color: var(--color-text-muted);
+}
+
+.event-card__status--full {
+  background: rgba(16,185,129,0.1);
+  color: var(--color-success);
+}
+
+/* ── Responsive ───────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .my-events-page {
+    padding: var(--space-2xl) var(--space-md);
+  }
+
+  .my-events-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .event-card__body {
+    flex-wrap: wrap;
+    padding: var(--space-lg);
+  }
+
+  .event-card__progress {
+    flex-direction: row;
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .progress-ring {
+    width: 48px;
+    height: 48px;
+    box-shadow: inset 0 0 0 5px var(--color-surface);
+  }
+
+  .progress-ring::before {
+    inset: 5px;
+  }
+}

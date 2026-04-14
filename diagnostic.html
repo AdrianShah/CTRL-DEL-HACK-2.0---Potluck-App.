@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Potluckio Firebase Diagnostic</title>
+  <style>
+    body { font-family: monospace; padding: 2rem; background: #0f172a; color: #e2e8f0; }
+    h2 { color: #f97316; }
+    .test { margin: 1rem 0; padding: 1rem; border-radius: 8px; background: #1e293b; }
+    .pass { border-left: 4px solid #10b981; }
+    .fail { border-left: 4px solid #ef4444; }
+    .pending { border-left: 4px solid #f59e0b; }
+    .label { font-weight: bold; margin-bottom: 0.5rem; }
+    .detail { color: #94a3b8; font-size: 0.85rem; word-break: break-all; }
+    button { margin-top: 2rem; padding: 0.75rem 1.5rem; background: #f97316; color: white;
+             border: none; border-radius: 8px; font-size: 1rem; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h2>🔥 Potluckio — Firebase Diagnostic</h2>
+  <p style="color:#94a3b8">Place this file at your project root and open it with Live Server.</p>
+
+  <div class="test pending" id="test-config">
+    <div class="label">⏳ Firebase Config Load</div>
+    <div class="detail" id="test-config-detail">Waiting...</div>
+  </div>
+
+  <div class="test pending" id="test-auth">
+    <div class="label">⏳ Firebase Auth Init</div>
+    <div class="detail" id="test-auth-detail">Waiting...</div>
+  </div>
+
+  <div class="test pending" id="test-firestore">
+    <div class="label">⏳ Firestore Connection</div>
+    <div class="detail" id="test-firestore-detail">Waiting...</div>
+  </div>
+
+  <div class="test pending" id="test-write">
+    <div class="label">⏳ Firestore Write Test</div>
+    <div class="detail" id="test-write-detail">Waiting...</div>
+  </div>
+
+  <div class="test pending" id="test-delete">
+    <div class="label">⏳ Firestore Cleanup (delete test doc)</div>
+    <div class="detail" id="test-delete-detail">Waiting...</div>
+  </div>
+
+  <button onclick="runDiagnostic()">▶ Run Diagnostic</button>
+
+  <script type="module">
+    window.runDiagnostic = async function() {
+      function pass(id, msg)    { set(id, 'pass',    '✅ ' + msg); }
+      function fail(id, msg)    { set(id, 'fail',    '❌ ' + msg); }
+      function pending(id, msg) { set(id, 'pending', '⏳ ' + msg); }
+
+      function set(id, state, msg) {
+        const el = document.getElementById(id);
+        el.className = `test ${state}`;
+        el.querySelector('.detail').textContent = msg;
+      }
+
+      // ── Test 1: Config loads ──
+      pending('test-config', 'Importing firebase-config.js...');
+      let db, auth;
+      try {
+        const mod = await import('./js/firebase-config.js');
+        db   = mod.db;
+        auth = mod.auth;
+
+        if (!db || !auth) throw new Error('db or auth is undefined after import');
+
+        // Check for placeholder values
+        const appConfig = auth.app.options;
+        const hasPlaceholders = Object.values(appConfig).some(v =>
+          typeof v === 'string' && v.includes('YOUR_')
+        );
+
+        if (hasPlaceholders) {
+          fail('test-config', 'firebase-config.js still has placeholder values (YOUR_API_KEY etc). Replace with real Firebase credentials.');
+          return;
+        }
+
+        pass('test-config', `Loaded. Project ID: "${appConfig.projectId}", Auth Domain: "${appConfig.authDomain}"`);
+      } catch (e) {
+        fail('test-config', 'Import failed: ' + e.message);
+        return;
+      }
+
+      // ── Test 2: Auth ──
+      pending('test-auth', 'Checking auth state...');
+      try {
+        const { onAuthStateChanged } = await import("https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js");
+        await new Promise((resolve) => {
+          const unsub = onAuthStateChanged(auth, (user) => {
+            unsub();
+            pass('test-auth', user ? `Logged in as: ${user.email}` : 'Not logged in (anonymous) — OK');
+            resolve();
+          });
+        });
+      } catch (e) {
+        fail('test-auth', 'Auth error: ' + e.message);
+      }
+
+      // ── Test 3: Firestore read ──
+      pending('test-firestore', 'Testing Firestore read...');
+      let testDocId = null;
+      try {
+        const { collection, getDocs, limit, query } = await import("https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js");
+        const q = query(collection(db, 'events'), limit(1));
+        await getDocs(q);
+        pass('test-firestore', 'Firestore read succeeded.');
+      } catch (e) {
+        fail('test-firestore', 'Read failed: ' + e.message);
+      }
+
+      // ── Test 4: Firestore write ──
+      pending('test-write', 'Testing Firestore write...');
+      try {
+        const { collection, addDoc } = await import("https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js");
+        const docRef = await addDoc(collection(db, '_diagnostic_test'), {
+          test: true,
+          timestamp: new Date()
+        });
+        testDocId = docRef.id;
+        pass('test-write', `Write succeeded! Doc ID: ${docRef.id}`);
+      } catch (e) {
+        fail('test-write', 'Write failed: ' + e.message +
+          (e.code === 'permission-denied'
+            ? ' → Go to Firebase Console → Firestore → Rules and allow writes.'
+            : ''));
+        return;
+      }
+
+      // ── Test 5: Cleanup ──
+      pending('test-delete', 'Cleaning up test document...');
+      try {
+        const { doc, deleteDoc } = await import("https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js");
+        await deleteDoc(doc(db, '_diagnostic_test', testDocId));
+        pass('test-delete', 'Cleanup succeeded. All tests passed! 🎉');
+      } catch (e) {
+        pass('test-delete', `Could not delete test doc (non-critical): ${e.message}`);
+      }
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Events — Potluckio!</title>
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍲</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/my-events.css">
+</head>
+
+<body>
+
+  <!-- Skip to main content -->
+  <a href="#main-content" class="skip-link sr-only">Skip to main content</a>
+
+  <!-- Nav -->
+  <nav class="nav">
+    <div class="nav__inner">
+      <a href="../index.html" class="nav__logo">
+        <div class="nav__logo-icon"><i class="fa-solid fa-utensils"></i></div>
+        Potluckio!
+      </a>
+      <div class="nav__links">
+        <a href="../index.html" class="nav__link">Home</a>
+        <a href="my-events.html" class="nav__link nav__link--active">My Events</a>
+        <a href="about.html" class="nav__link">About</a>
+      </div>
+      <div class="nav__auth"></div>
+      <button class="nav__mobile-toggle" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <main class="my-events-page page-enter" id="main-content">
+    <div class="my-events-header">
+      <div class="my-events-header__text">
+        <h1 class="my-events-header__title">
+          <i class="fa-solid fa-calendar-days" style="color:var(--color-primary)"></i>
+          My Events
+        </h1>
+        <p class="my-events-header__subtitle">All the feasts you've hosted — past and upcoming.</p>
+      </div>
+      <a href="create-event.html" class="btn btn--primary btn--lg">
+        <i class="fa-solid fa-plus"></i> New Event
+      </a>
+    </div>
+
+    <!-- Loading State -->
+    <div class="my-events-loading" id="loadingState">
+      <div class="skeleton skeleton--card"></div>
+      <div class="skeleton skeleton--card"></div>
+      <div class="skeleton skeleton--card"></div>
+    </div>
+
+    <!-- Empty State -->
+    <div class="my-events-empty" id="emptyState" style="display:none">
+      <div class="my-events-empty__icon">🍽️</div>
+      <h2 class="my-events-empty__title">No events yet</h2>
+      <p class="my-events-empty__text">Host your first potluck and get the feast started!</p>
+      <a href="create-event.html" class="btn btn--primary btn--lg">
+        <i class="fa-solid fa-plus"></i> Host a Potluck
+      </a>
+    </div>
+
+    <!-- Events Grid -->
+    <div class="events-grid" id="eventsContainer"></div>
+  </main>
+
+  <footer class="footer">
+    <p>Built with <i class="fa-solid fa-heart" style="color:var(--color-primary)"></i> by the Potluckio! team &mdash; <a
+        href="about.html">About Us</a></p>
+  </footer>
+
+  <script type="module" src="../js/my-events.js"></script>
+  <script type="module" src="../js/auth.js"></script>
+</body>
+
+</html>

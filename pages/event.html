@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Event — Potluckio!</title>
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍲</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/event.css">
+</head>
+
+<body>
+
+  <!-- Skip to main content -->
+  <a href="#main-content" class="skip-link sr-only">Skip to main content</a>
+
+  <!-- Nav -->
+  <nav class="nav">
+    <div class="nav__inner">
+      <a href="../index.html" class="nav__logo">
+        <div class="nav__logo-icon"><i class="fa-solid fa-utensils"></i></div>
+        Potluckio!
+      </a>
+      <div class="nav__links">
+        <a href="../index.html" class="nav__link">Home</a>
+        <a href="my-events.html" class="nav__link">My Events</a>
+      </div>
+      <div class="nav__auth"></div>
+      <button class="nav__mobile-toggle" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Event Layout -->
+  <div class="event-layout" id="main-content">
+
+    <!-- Sidebar: Suggestions -->
+    <aside class="event-sidebar">
+      <div class="sidebar__header">
+        <h3 class="sidebar__title">
+          <i class="fa-solid fa-lightbulb" style="color:var(--color-accent)"></i> Feast Ideas
+        </h3>
+        <p class="sidebar__subtitle">Collaborate with the group</p>
+      </div>
+      <div class="sidebar__content" id="suggestionsContainer">
+        <p class="suggestions-empty">No suggestions yet. Be the first!</p>
+      </div>
+      <div class="sidebar__footer">
+        <div class="sidebar__input-group">
+          <label for="suggestionInput" class="sr-only">Suggest a dish or idea</label>
+          <textarea id="suggestionInput" placeholder="Suggest a dish or idea..." rows="1"></textarea>
+          <button class="btn btn--primary btn--sm" id="sendSuggestionBtn" title="Send suggestion">
+            <i class="fa-solid fa-paper-plane"></i>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main: Event Details & Slots -->
+    <main class="event-main">
+
+      <!-- Loading State -->
+      <div class="loading-state" id="loadingState">
+        <i class="fa-solid fa-spinner animate-spin"></i>
+        <p>Loading event...</p>
+      </div>
+
+      <!-- Error State -->
+      <div class="error-state" id="errorState" style="display:none">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+        <p class="error-message">Event not found</p>
+        <a href="../index.html" class="btn btn--outline" style="margin-top:var(--space-lg)">
+          <i class="fa-solid fa-house"></i> Go Home
+        </a>
+      </div>
+
+      <!-- Event Header -->
+      <div class="event-header page-enter">
+        <h1 class="event-header__title" id="eventTitle"></h1>
+        <p class="event-header__date">
+          <i class="fa-regular fa-calendar"></i>
+          <span id="eventDate"></span>
+        </p>
+        <p class="event-header__desc" id="eventDesc" style="display:none"></p>
+
+        <!-- Progress bar -->
+        <div class="event-progress" id="eventProgress" style="display:none">
+          <div class="event-progress__bar">
+            <div class="event-progress__fill" id="progressFill"></div>
+          </div>
+          <span class="event-progress__label" id="progressLabel"></span>
+        </div>
+
+        <div class="event-header__actions">
+          <!-- Mobile sidebar toggle -->
+          <button class="btn btn--outline btn--sm" id="sidebarToggleBtn" style="display:none">
+            <i class="fa-solid fa-lightbulb"></i> Ideas
+          </button>
+
+          <button class="btn btn--outline btn--sm" id="shareBtn">
+            <i class="fa-solid fa-share-nodes"></i> Share Link
+          </button>
+
+          <!-- Host controls -->
+          <div id="hostControls" class="flex gap-sm" style="display:none">
+            <button class="btn btn--secondary btn--sm" id="addSlotBtn">
+              <i class="fa-solid fa-plus"></i> Add Item
+            </button>
+            <button class="btn btn--danger btn--sm" id="deleteEventBtn">
+              <i class="fa-solid fa-trash"></i> Delete Event
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slots -->
+      <div id="slotsContainer"></div>
+
+    </main>
+  </div>
+
+  <!-- ── Category Picker Modal (host Add Item) ────────────────── -->
+  <div class="cat-picker-overlay" id="catPickerOverlay">
+    <div class="cat-picker">
+      <div class="cat-picker__header">
+        <h3 class="cat-picker__title">
+          <i class="fa-solid fa-layer-group" style="color:var(--color-secondary)"></i>
+          Add Item Category
+        </h3>
+        <button class="cat-picker__close" id="catPickerClose" aria-label="Close">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="cat-picker__search">
+        <input type="text" id="catPickerSearch" placeholder="Search categories..." autocomplete="off">
+      </div>
+      <div class="cat-picker__list" id="catPickerList">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="../js/event.js"></script>
+  <script type="module" src="../js/auth.js"></script>
+  <script>
+    // Show mobile sidebar toggle on small screens
+    if (window.innerWidth <= 768) {
+      const btn = document.getElementById('sidebarToggleBtn');
+      if (btn) btn.style.display = 'inline-flex';
+    }
+  </script>
+</body>
+
+</html>

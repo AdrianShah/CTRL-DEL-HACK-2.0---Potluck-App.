@@ -1,0 +1,261 @@
+/* ============================================================
+   POTLUCKIO! — Settings Page Styles
+   ============================================================ */
+
+.settings-page {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: var(--space-3xl) var(--space-xl) var(--space-4xl);
+}
+
+/* ── Guard (not logged in) ── */
+.settings-guard {
+    text-align: center;
+    padding: var(--space-4xl) var(--space-xl);
+    /* CLS fix: use opacity/visibility instead of display:none so layout stays stable */
+    transition: opacity var(--transition-base), visibility var(--transition-base);
+}
+
+.settings-guard--hidden {
+    opacity: 0;
+    visibility: hidden;
+    height: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+/* Main content hidden state (avoids display:none layout shift) */
+.settings-content--hidden {
+    opacity: 0;
+    visibility: hidden;
+    height: 0;
+    overflow: hidden;
+}
+
+.settings-guard__icon {
+    font-size: 3rem;
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-lg);
+}
+
+.settings-guard h2 {
+    font-size: var(--font-size-2xl);
+    font-weight: 700;
+    margin-bottom: var(--space-sm);
+}
+
+.settings-guard p {
+    color: var(--color-text-secondary);
+    margin-bottom: var(--space-xl);
+}
+
+/* ── Header ── */
+.settings-header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-lg);
+    margin-bottom: var(--space-2xl);
+}
+
+.settings-avatar {
+    width: 72px;
+    height: 72px;
+    border-radius: var(--radius-full);
+    background: var(--gradient-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: var(--font-size-2xl);
+    font-weight: 800;
+    flex-shrink: 0;
+    box-shadow: var(--shadow-primary);
+}
+
+.settings-header__title {
+    font-size: var(--font-size-2xl);
+    font-weight: 800;
+    color: var(--color-text);
+}
+
+.settings-header__email {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+    margin-top: var(--space-xs);
+}
+
+/* ── Sections ── */
+.settings-section {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    margin-bottom: var(--space-lg);
+}
+
+.settings-section__label {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    font-weight: 700;
+    font-size: var(--font-size-sm);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--color-text-secondary);
+    padding: var(--space-md) var(--space-xl);
+    background: var(--color-bg-alt);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.settings-section--danger {
+    border-color: rgba(239, 68, 68, 0.25);
+}
+
+.settings-section--danger .settings-section__label {
+    background: rgba(239, 68, 68, 0.04);
+    border-bottom-color: rgba(239, 68, 68, 0.15);
+}
+
+/* ── Fields ── */
+.settings-field {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-xl);
+    padding: var(--space-lg) var(--space-xl);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.settings-field:last-child {
+    border-bottom: none;
+}
+
+.settings-field--stacked {
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.settings-field__info {
+    flex: 1;
+    min-width: 0;
+}
+
+.settings-field__label {
+    font-weight: 600;
+    font-size: var(--font-size-sm);
+    color: var(--color-text);
+    display: block;
+    margin-bottom: var(--space-xs);
+}
+
+.settings-field__hint {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-muted);
+    line-height: 1.5;
+}
+
+.settings-field__control {
+    flex-shrink: 0;
+}
+
+.settings-field--stacked .settings-field__control {
+    width: 100%;
+    margin-top: var(--space-md);
+}
+
+.settings-field__value {
+    font-weight: 500;
+    color: var(--color-text);
+    font-size: var(--font-size-sm);
+}
+
+/* ── Inline edit row ── */
+.settings-inline {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    flex-wrap: wrap;
+}
+
+.settings-inline .form-input {
+    width: 220px;
+    padding: var(--space-sm) var(--space-md);
+}
+
+/* ── Password change form ── */
+.password-change-form {
+    margin-top: var(--space-lg);
+    max-width: 420px;
+}
+
+.password-change-form .form-group {
+    margin-bottom: var(--space-md);
+}
+
+.password-form-actions {
+    display: flex;
+    gap: var(--space-sm);
+    margin-top: var(--space-sm);
+}
+
+/* ── Password field group ── */
+.password-group {
+    position: relative;
+}
+
+.password-group .form-input {
+    padding-right: 3rem;
+}
+
+.password-toggle {
+    position: absolute;
+    right: var(--space-md);
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--color-text-muted);
+    font-size: 15px;
+    transition: color var(--transition-fast);
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+}
+
+.password-toggle:hover {
+    color: var(--color-text);
+}
+
+/* ── Icon colours ── */
+.icon--orange {
+    color: var(--color-primary);
+}
+
+.icon--teal {
+    color: var(--color-secondary);
+}
+
+/* ── Responsive ── */
+@media (max-width: 600px) {
+    .settings-page {
+        padding: var(--space-xl) var(--space-md) var(--space-3xl);
+    }
+
+    .settings-field {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--space-md);
+    }
+
+    .settings-field__control {
+        width: 100%;
+    }
+
+    .settings-inline .form-input {
+        width: 100%;
+    }
+
+    .settings-header {
+        flex-direction: column;
+        text-align: center;
+    }
+}
